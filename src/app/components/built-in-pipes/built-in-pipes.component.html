@@ -1,0 +1,31 @@
+<p>built-in-pipes works!</p>
+<br/>
+<div>default  - {{text}}</div>
+<div>upper - {{text | uppercase}}</div>
+<div>lower - {{text | lowercase}}</div>
+<div>title - {{text | titlecase}}</div>
+<div>slice:2 - {{text | slice:2}}</div>
+<div>slice:1:3 - {{text | slice:1:3}}</div>
+<div>json - {{data | json}}</div>
+
+<br/>
+<div>default - {{currDate}}</div>
+<div>date - {{currDate | date}}</div>
+<div>date short - {{currDate | date:'short'}}</div>
+<div>date short date - {{currDate | date:'shortDate'}}</div>
+<div>date short time  - {{currDate | date:'shortTime'}}</div>
+<div>date medium - {{currDate | date:'medium'}}</div>
+<div>date medium date - {{currDate | date:'mediumDate'}}</div>
+<div>date medium time  - {{currDate | date:'mediumTime'}}</div>
+
+<br/>
+<div>default - {{dec}}</div>
+<div>decimal number  - {{dec | number}}</div>
+<div>decimal number  - {{dec | number:'2.1'}}</div>
+<div>decimal number  - {{123.2333 | number:'2.2'}}</div>
+
+<br/>
+<div>percentage - {{.25 | percent}}</div>
+<div>currency - {{25 | currency}}</div>
+<div>currency - {{25 | currency :'INR'}}</div>
+

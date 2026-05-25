@@ -1,0 +1,109 @@
+<style>
+    .color-purple {
+        color: rebeccapurple;
+    }
+
+    .color-green {
+        color: green;
+    }
+
+    .thin {
+        font-weight: 100;
+    }
+</style>
+
+<!---------------------------------------- DIRECTIVES ------------------------------------->
+
+<p>directives works!</p>
+
+<!---------------------------------------- IF DIRECTIVE ------------------------------------->
+<h3>IF</h3>
+<button (click)="onClick()">{{ btnText }}</button>
+
+<div *ngIf="isShow; else elseBlock">Hello Form ngIf TRUE</div>
+<ng-template #elseBlock>
+    <div>Hello Form ngIf FALSE</div>
+</ng-template>
+
+@if(isShow){
+<div>Hell from at if TRUE</div>
+}@else{
+<div>Hell from at if FALSE</div>
+}
+
+<hr />
+<!---------------------------------------- FOR DIRECTIVE ------------------------------------->
+<h3>FOR</h3>
+<ul>
+    <li *ngFor="let list of lists">
+        {{ list.id }} {{ list.name }} / {{ list.age }}
+    </li>
+</ul>
+
+<ul>
+    @for (list of lists; track $index) {
+    <li>{{ list.id }} {{ list.name }} / {{ list.age }}</li>
+    }
+</ul>
+
+<ul>
+    @for(list of lists; track $index){
+    @let fullname = list.id +"-"+ list.name;
+    <li>
+        {{fullname}}
+    </li>
+    }
+</ul>
+
+<ul>
+    @for(item of items; track $index){
+    <li>ITEM</li>
+    }@empty{
+    <div>No Items</div>
+    }
+</ul>
+
+<hr />
+<!---------------------------------------- SWITCH DIRECTIVE ------------------------------------->
+<h3>SWITCH</h3>
+<div>
+    <button (click)="onGrade(1)">Graade 1</button>
+    <button (click)="onGrade(2)">Graade 2</button>
+    <button (click)="onGrade(3)">Graade 3</button>
+</div>
+<div [ngSwitch]="grade">
+    <div *ngSwitchCase="1">Congrats on your first grade</div>
+    <div *ngSwitchCase="2">Congrats on your second grade</div>
+    <div *ngSwitchCase="3">Congrats on your third grade</div>
+    <div *ngSwitchDefault>No grade found</div>
+</div>
+<div>
+    @switch (grade) {
+    @case (1) {
+    <div>Congrats on your first grade</div>
+    } @case (2) {
+    <div>Congrats on your second grade</div>
+    } @case (3) {
+    <div>Congrats on your third grade</div>
+    } @default {
+    <div>No grade found</div>
+    } }
+</div>
+
+<hr />
+<!---------------------------------------- CLASS DIRECTIVE ------------------------------------->
+<h3>CLASS</h3>
+<h1 class="color-purple thin">Hello World</h1>
+<h1 [ngClass]="color" class="thin">Hello World</h1>
+<h1 [class]="'thin ' + color">Hello World</h1>
+<button (click)="onColorChange('color-purple')">purple</button>
+<button (click)="onColorChange('color-green')">green</button>
+
+<hr />
+<!---------------------------------------- CLASS DIRECTIVE ------------------------------------->
+<h3>STYLE</h3>
+<h1 style="color: brown; font-weight: 100;">Hello World</h1>
+<h1 [ngStyle]="{'color':styleColor, 'font-weight':'100'}">Hello World</h1>
+<h1 [style]="{'color':styleColor, 'font-weight':'100'}">Hello World</h1>
+<button (click)="onStyleChange('brown')">brown</button>
+<button (click)="onStyleChange('orange')">orange</button>

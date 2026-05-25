@@ -1,0 +1,10 @@
+<p>template-driven-forms works!</p>
+
+
+<form #useForm="ngForm">
+    <input type="text" name="firsName" placeholder="First Name" [(ngModel)]="userObject.firstName" /> <br />
+    <input type="text" name="lastName" placeholder="Last Name" [(ngModel)]="userObject.lastName" /><br />
+    <input type="email" name="email" placeholder="Email" [(ngModel)]="userObject.email" /><br />
+    <input type="password" name="password" placeholder="Password" [(ngModel)]="userObject.password" /><br />
+    <input type="checkbox" name="password" [(ngModel)]="userObject.password" /> <label>Accept</label>
+</form>

@@ -1,0 +1,37 @@
+<style>
+    nav {
+        background-color: #cecece;
+        height: 50px;
+        display: flex;
+        align-items: center;
+    }
+
+    a {
+        color: #262626;
+        text-decoration: none;
+        border: 1px solid black;
+        padding: 0 4px;
+        margin: 0 4px;
+    }
+
+    .active {
+        color: red;
+    }
+</style>
+
+<nav>
+    <!-- 4 ways to router link -->
+    <a href="home">Home</a>
+    <a routerLinkActive="active" routerLink="binding">Binding</a>
+    <a routerLinkActive="active" routerLink="/directives">Directives</a>
+    <a routerLinkActive="active" [routerLink]="'signals'">Signals</a>
+    <a routerLinkActive="active" [routerLink]="['without-signals']">Without signals</a>
+    <a routerLinkActive="active" [routerLink]="['linked-signals']">Linked Signals</a>
+    <a routerLinkActive="active" [routerLink]="['life-cycles']">Life cycles</a>
+    <a routerLinkActive="active" [routerLink]="['built-in-pipes']">Built In Pipes</a>
+    <a routerLinkActive="active" [routerLink]="['custom-pipes']">Custom Pipes</a>
+    <a routerLinkActive="active" [routerLink]="['tdf']">Template Driven Forms</a>
+</nav>
+<main>
+    <router-outlet />
+</main>
